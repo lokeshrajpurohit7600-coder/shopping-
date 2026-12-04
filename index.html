@@ -28,7 +28,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Ramdev Enterprise - Quality wholesale & retail plastics trading portal in Jodhpur, Rajasthan. Industrial jerrycans, PET bottles, water coolers, and packaging ware.">
-  <meta name="theme-color" content="#2563EB">
+  <meta name="theme-color" content="#172B26">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Ramdev Plastics">
@@ -39,11 +39,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://shopping-swart-eight.vercel.app/#organization",
+        "name": "Ramdev Enterprise",
+        "url": "https://shopping-swart-eight.vercel.app/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://shopping-swart-eight.vercel.app/#website",
+        "url": "https://shopping-swart-eight.vercel.app/",
+        "name": "Ramdev Enterprise — Wholesale & Retail Plastics",
+        "publisher": {
+          "@id": "https://shopping-swart-eight.vercel.app/#organization"
+        }
+      }
+    ]
+  }
+  </script>
   <!-- EXTERNAL CSS STYLESHEET -->
-  <link rel="stylesheet" href="css/style.css?v=4.1">
+  <link rel="stylesheet" href="css/style.css?v=5.0">
 </head>
 
-<body
+<body>
   <!-- ========================================================================= -->
   <!-- STEP 2 OF MASTER PLAN: ENTRY AUTHENTICATION GATEWAY (LOGIN / SIGN-UP)    -->
   <!-- ========================================================================= -->
@@ -139,7 +161,7 @@
             <!-- Full Width: Login Link -->
             <div class="auth-grid-full auth-signup-footer" style="margin-top: 8px; padding-top: 10px;">
               <span class="auth-signup-text">Already have an account?</span>
-              <a href="javascript:void(0)" class="tile-see-more" onclick="showGateLoginView()" style="font-weight: 700; color: #2563EB;">Log In Here ›</a>
+              <a href="javascript:void(0)" class="tile-see-more" onclick="showGateLoginView()" style="font-weight: 700; color: #294334;">Log In Here ›</a>
             </div>
           </form>
         </div>
@@ -157,27 +179,27 @@
 
           <span style="font-size: 2.2rem; display: inline-block; margin-bottom: 4px;">🔐</span>
           <h2 class="auth-card-title" style="font-size: 1.25rem; margin-bottom: 6px;">Verify Your Account</h2>
-          <div style="font-size: 0.82rem; color: #64748B; line-height: 1.4;">
+          <div style="font-size: 0.82rem; color: #4B5E58; line-height: 1.4;">
             6-digit security code sent for:
-            <div style="font-weight: 800; color: #1D4ED8; word-break: break-all; font-size: 0.92rem; margin-top: 4px;" id="gateOtpEmailText">user@example.com</div>
+            <div style="font-weight: 800; color: #294334; word-break: break-all; font-size: 0.92rem; margin-top: 4px;" id="gateOtpEmailText">user@example.com</div>
           </div>
 
           <!-- Active Code Banner (Instant Verification) -->
-          <div id="gateOtpDemoNotice" style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 12px; margin: 14px 0; font-size: 0.86rem; color: #1E3A8A; text-align: left; line-height: 1.5;">
+          <div id="gateOtpDemoNotice" style="background: #F4F6F2; border: 1px solid #C8D6C0; border-radius: 8px; padding: 12px; margin: 14px 0; font-size: 0.86rem; color: #172B26; text-align: left; line-height: 1.5;">
             🔔 <strong>Verification Code:</strong> 6-digit code will appear here.
           </div>
 
           <!-- 6-Digit OTP Box -->
           <div style="margin: 16px 0 10px; text-align: left;">
-            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #475569; letter-spacing: 0.5px; margin-bottom: 6px;">ENTER 6-DIGIT OTP CODE</label>
-            <input type="text" id="gateEmailOtpBox" class="form-control" maxlength="6" placeholder="• • • • • •" autocomplete="one-time-code" style="text-align: center; font-size: 1.5rem; letter-spacing: 8px; font-weight: 800; padding: 10px; color: #0F172A; height: 50px;" onkeypress="if(event.key==='Enter') verifyGateOtps()">
+            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #4B5E58; letter-spacing: 0.5px; margin-bottom: 6px;">ENTER 6-DIGIT OTP CODE</label>
+            <input type="text" id="gateEmailOtpBox" class="form-control" maxlength="6" placeholder="• • • • • •" autocomplete="one-time-code" style="text-align: center; font-size: 1.5rem; letter-spacing: 8px; font-weight: 800; padding: 10px; color: #172B26; height: 50px;" onkeypress="if(event.key==='Enter') verifyGateOtps()">
             <div id="gateEmailOtpError" style="color: #DC2626; font-size: 0.78rem; font-weight: 600; margin-top: 6px; display: none; line-height: 1.4;"></div>
           </div>
 
           <!-- Timer & Attempt Limits Row -->
-          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #64748B; margin-bottom: 16px; padding: 6px 4px; border-bottom: 1px solid #F1F5F9;">
-            <div>⏳ Expires in: <strong id="gateOtpCountdown" style="color: #2563EB;">05:00</strong></div>
-            <div>Attempts left: <strong id="gateOtpAttemptsCount" style="color: #334155;">3/3</strong></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #4B5E58; margin-bottom: 16px; padding: 6px 4px; border-bottom: 1px solid #DCE3D8;">
+            <div>⏳ Expires in: <strong id="gateOtpCountdown" style="color: #294334;">05:00</strong></div>
+            <div>Attempts left: <strong id="gateOtpAttemptsCount" style="color: #172B26;">3/3</strong></div>
           </div>
 
           <!-- Submit & Helper Actions -->
@@ -211,7 +233,7 @@
   <div class="top-strip">
     <div>🏭 <strong>Ramdev Enterprise</strong> — Sangaria Ind. Area, Jodhpur (Raj.) | GST Registered Trader</div>
     <div>
-      <a href="javascript:void(0)" onclick="toggleAuth(true); openModal('authModal');" style="color: #FBBF24; font-weight: 700;">📝 Register / Create Account</a>
+      <a href="javascript:void(0)" onclick="toggleAuth(true); openModal('authModal');" style="color: #D9F78B; font-weight: 700;">📝 Register / Create Account</a>
       <a href="javascript:void(0)" onclick="toggleAuth(false); openModal('authModal');">🔑 Sign In</a>
       <a href="javascript:void(0)" onclick="openModal('trackOrderModal')">🚚 Live Track Order</a>
       <a href="javascript:void(0)" onclick="openDeliveryPincodeModal()">📍 Check Pincode</a>
@@ -332,7 +354,7 @@
         <span class="cat-pill-label">5. Other Cleaning</span>
       </div>
       <div class="cat-pill-item" id="cat-pill-all" onclick="filterCategory('all')">
-        <div class="cat-pill-circle" style="background: #0F172A; color: #FFF; font-size: 1.4rem;">📦</div>
+        <div class="cat-pill-circle" style="background: #172B26; color: #D9F78B; font-size: 1.4rem;">📦</div>
         <span class="cat-pill-label">All Products</span>
       </div>
     </div>
@@ -712,7 +734,7 @@
     <div class="modal-card modal-card-lg">
       <div class="modal-head">
         <div>
-          <span id="quickViewCatTag" style="font-size: 0.72rem; color: #38BDF8; font-weight: 700; text-transform: uppercase;">Category</span>
+          <span id="quickViewCatTag" style="font-size: 0.72rem; color: #D9F78B; font-weight: 700; text-transform: uppercase;">Category</span>
           <h3 id="quickViewTitle" style="color: #FFF; font-size: 1.15rem; margin-top: 2px;">Product Technical Specifications</h3>
         </div>
         <button class="modal-close" onclick="closeModal('productQuickViewModal')">×</button>
@@ -758,7 +780,7 @@
           <div class="invoice-title-strip">
             <h3>RAMDEV ENTERPRISE</h3>
             <p style="font-size: 0.8rem; color: #475569;">Wholesale Plastic Packaging, Cans, Jars & Household Ware</p>
-            <p style="font-size: 0.78rem; font-weight: 700; color: #0284C7; margin-top: 2px;">
+            <p style="font-size: 0.78rem; font-weight: 700; color: #294334; margin-top: 2px;">
               GSTIN: 08AABCR1234F1Z8 • State Code: 08 (Rajasthan) • HSN Chapter: 3923
             </p>
           </div>
@@ -878,7 +900,7 @@
 
           <div style="background: #FFF; border: 1px solid #E2E8F0; border-radius: 6px; padding: 12px; margin-top: 14px; font-size: 0.8rem; color: #334155; line-height: 1.6;">
             <div>Logistics Partner: <strong id="trackCarrier">Jaipur Golden Transport Co.</strong></div>
-            <div>Waybill / LR Number: <strong id="trackWaybill" style="color: #0284C7;">#JP-49208</strong></div>
+            <div>Waybill / LR Number: <strong id="trackWaybill" style="color: #294334;">#JP-49208</strong></div>
             <div id="trackConsignmentSummary" style="color: #64748B;">Consignment: 50x Tap Dispenser Bottles + 20x 20L Diesel Jerrycans</div>
           </div>
         </div>
@@ -1039,7 +1061,7 @@
       </div>
       <div class="modal-body">
         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-          <div id="userInitialChar" style="width: 48px; height: 48px; border-radius: 50%; background: #2563EB; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800;">U</div>
+          <div id="userInitialChar" style="width: 48px; height: 48px; border-radius: 50%; background: #172B26; color: #D9F78B; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800;">U</div>
           <div>
             <h4 id="userAccName" style="font-size: 1.05rem; font-weight: 800; color: #0F172A;">Ramesh Sharma</h4>
             <span style="background: #DCFCE7; color: #166534; font-size: 0.72rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">✔ OTP Verified Customer</span>
@@ -1110,7 +1132,7 @@
       <div class="footer-col">
         <h4>Ramdev Enterprise</h4>
         <p>Manufacturer and distributor of heavy-duty Jerrycans, airtight plastic bottles, water dispensers, and commercial plastic ware in Rajasthan.</p>
-        <p style="margin-top: 8px; color: #38BDF8; font-weight: 700;">GSTIN: 08AABCR1234F1Z8</p>
+        <p style="margin-top: 8px; color: #D9F78B; font-weight: 700;">GSTIN: 08AABCR1234F1Z8</p>
       </div>
       <div class="footer-col">
         <h4>Godown & Works</h4>
@@ -1143,11 +1165,11 @@
   <!-- SCRIPT LOGIC (MODULAR, SELF-DOCUMENTING ARCHITECTURE) -->
 
   <!-- EXTERNAL JAVASCRIPT ENGINE -->
-  <script src="js/app.js?v=4.0"></script>
+  <script src="js/app.js?v=5.0"></script>
 
   <!-- FIREBASE CONFIGURATION & MODULAR AUTH ENGINE (v10) -->
-  <script src="js/firebase-config.js?v=4.0"></script>
-  <script type="module" src="js/firebase-auth.js?v=4.0"></script>
+  <script src="js/firebase-config.js?v=5.0"></script>
+  <script type="module" src="js/firebase-auth.js?v=5.0"></script>
 </body>
 
 </html>

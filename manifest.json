@@ -4,8 +4,8 @@
   "description": "Official wholesale and retail trading platform for industrial containers, jerrycans, water dispensers, and plastic ware.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#090D16",
-  "theme_color": "#2563EB",
+  "background_color": "#F4F6F2",
+  "theme_color": "#172B26",
   "orientation": "portrait-primary",
   "icons": [
     {

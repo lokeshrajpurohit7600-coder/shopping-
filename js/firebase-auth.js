@@ -214,7 +214,7 @@ function startOtpCountdownTimer() {
     const secs = (totalSecs % 60).toString().padStart(2, '0');
     if (countdownEl) {
       countdownEl.textContent = `${mins}:${secs}`;
-      countdownEl.style.color = totalSecs < 60 ? '#DC2626' : '#2563EB';
+      countdownEl.style.color = totalSecs < 60 ? '#DC2626' : '#294334';
     }
   }
 
@@ -310,7 +310,7 @@ window.submitGateSignup = async function() {
 
   const demoNotice = document.getElementById('gateOtpDemoNotice');
   if (demoNotice) {
-    demoNotice.innerHTML = `🔔 <strong>Verification Code Sent:</strong> OTP code is <strong style="letter-spacing: 2px; color: #1E40AF; font-size: 1.05rem;">${otpCode}</strong> <br><span style="font-size: 0.72rem; color: #64748B;">(Valid for 5 minutes | 3 attempts allowed)</span>`;
+    demoNotice.innerHTML = `🔔 <strong>Verification Code Sent:</strong> OTP code is <strong style="letter-spacing: 2px; color: #172B26; font-size: 1.05rem;">${otpCode}</strong> <br><span style="font-size: 0.72rem; color: #4B5E58;">(Valid for 5 minutes | 3 attempts allowed)</span>`;
   }
 
   startOtpCountdownTimer();
@@ -456,7 +456,7 @@ window.resendGateOtp = function() {
 
   const demoNotice = document.getElementById('gateOtpDemoNotice');
   if (demoNotice) {
-    demoNotice.innerHTML = `🔔 <strong>New OTP Generated:</strong> 6-Digit Code is <strong style="letter-spacing: 2px; color: #1E40AF; font-size: 1.05rem;">${otpCode}</strong> <br><span style="font-size: 0.72rem; color: #64748B;">(Fresh 5-minute timer reset | 3 attempts allowed)</span>`;
+    demoNotice.innerHTML = `🔔 <strong>New OTP Generated:</strong> 6-Digit Code is <strong style="letter-spacing: 2px; color: #172B26; font-size: 1.05rem;">${otpCode}</strong> <br><span style="font-size: 0.72rem; color: #4B5E58;">(Fresh 5-minute timer reset | 3 attempts allowed)</span>`;
   }
 
   startOtpCountdownTimer();
@@ -582,7 +582,7 @@ window.submitGateLogin = async function() {
   // Block Unverified Accounts
   if (!user.verified) {
     if (alertBox) {
-      alertBox.innerHTML = `⚠️ <strong>Pehle apni email/mobile verify karein.</strong><br><span style="font-size: 0.8rem; color: #475569;">Aapka account verify hona baaki hai.</span> <a href="javascript:void(0)" onclick="resumeGateVerification('${user.mobile}')" style="color: #2563EB; font-weight: 700; text-decoration: underline; margin-top: 6px; display: inline-block;">👉 Complete OTP Verification Now ›</a>`;
+      alertBox.innerHTML = `⚠️ <strong>Pehle apni email/mobile verify karein.</strong><br><span style="font-size: 0.8rem; color: #4B5E58;">Aapka account verify hona baaki hai.</span> <a href="javascript:void(0)" onclick="resumeGateVerification('${user.mobile}')" style="color: #294334; font-weight: 700; text-decoration: underline; margin-top: 6px; display: inline-block;">👉 Complete OTP Verification Now ›</a>`;
       alertBox.style.display = 'block';
     }
     return;

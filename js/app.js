@@ -667,7 +667,7 @@
         netTotal += itemTotal;
         const tag = i.mode === 'wholesale'
           ? '<span style="background: #ECFDF5; color: #047857; font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">WHOLESALE</span>'
-          : '<span style="background: #EFF6FF; color: #1D4ED8; font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">RETAIL</span>';
+          : '<span style="background: #EEF5DC; color: #172B26; font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">RETAIL</span>';
 
         html += `
           <div style="display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E5E7EB;">
@@ -999,9 +999,9 @@
         `;
       } else {
         priceBox.innerHTML = `
-          <div style="font-size: 0.75rem; color: #64748B;">M.R.P.: <del>₹${p.retailMrp}</del></div>
-          <div style="font-size: 1.5rem; font-weight: 800; color: #0F172A;">₹${p.retailPrice} <span style="font-size: 0.8rem; color: #64748B;">${p.retailUnit}</span></div>
-          <div style="font-size: 0.75rem; color: #2563EB; margin-top: 2px;">Retail Single Unit Order • Courier Doorstep Delivery</div>
+          <div style="font-size: 0.75rem; color: #64756F;">M.R.P.: <del>₹${p.retailMrp}</del></div>
+          <div style="font-size: 1.5rem; font-weight: 800; color: #172B26;">₹${p.retailPrice} <span style="font-size: 0.8rem; color: #4B5E58;">${p.retailUnit}</span></div>
+          <div style="font-size: 0.75rem; color: #294334; margin-top: 2px;">Retail Single Unit Order • Courier Doorstep Delivery</div>
         `;
       }
 
@@ -1283,7 +1283,7 @@
       const dealerProfile = getDealerProfile();
 
       if (user && user.verified) {
-        greetingEl.innerHTML = `Hello, <strong>${user.name}</strong> <span style="color: #4ADE80; font-size: 0.75rem;">✔</span>`;
+        greetingEl.innerHTML = `Hello, <strong>${user.name}</strong> <span style="color: #D9F78B; font-size: 0.75rem;">✔</span>`;
       } else {
         greetingEl.textContent = 'Hello, Sign In';
       }
