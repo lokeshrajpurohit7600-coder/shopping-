@@ -28,11 +28,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Ramdev Enterprise - Quality wholesale & retail plastics trading portal in Jodhpur, Rajasthan. Industrial jerrycans, PET bottles, water coolers, and packaging ware.">
-  <meta name="theme-color" content="#172B26">
+  <meta name="theme-color" content="#172b26">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Ramdev Plastics">
-  <title>Ramdev Enterprise — Official Wholesale & Retail Shopping Portal</title>
+  <title>Ramdev Enterprise | Wholesale & Retail Storefront</title>
   <link rel="icon" type="image/jpeg" href="./assets/ramdev_feather_logo.jpg">
   <link rel="apple-touch-icon" href="./assets/ramdev_feather_logo.jpg">
   <link rel="manifest" href="./manifest.json">
@@ -52,17 +52,23 @@
       {
         "@type": "WebSite",
         "@id": "https://shopping-swart-eight.vercel.app/#website",
+        "name": "Ramdev Enterprise",
         "url": "https://shopping-swart-eight.vercel.app/",
-        "name": "Ramdev Enterprise — Wholesale & Retail Plastics",
-        "publisher": {
-          "@id": "https://shopping-swart-eight.vercel.app/#organization"
-        }
+        "publisher": { "@id": "https://shopping-swart-eight.vercel.app/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://shopping-swart-eight.vercel.app/#homepage",
+        "url": "https://shopping-swart-eight.vercel.app/",
+        "name": "Ramdev Enterprise | Wholesale & Retail Storefront",
+        "isPartOf": { "@id": "https://shopping-swart-eight.vercel.app/#website" },
+        "inLanguage": "en"
       }
     ]
   }
   </script>
   <!-- EXTERNAL CSS STYLESHEET -->
-  <link rel="stylesheet" href="css/style.css?v=5.0">
+  <link rel="stylesheet" href="css/style.css?v=6.0">
 </head>
 
 <body>
@@ -179,27 +185,27 @@
 
           <span style="font-size: 2.2rem; display: inline-block; margin-bottom: 4px;">🔐</span>
           <h2 class="auth-card-title" style="font-size: 1.25rem; margin-bottom: 6px;">Verify Your Account</h2>
-          <div style="font-size: 0.82rem; color: #4B5E58; line-height: 1.4;">
+          <div style="font-size: 0.82rem; color: #52665b; line-height: 1.4;">
             6-digit security code sent for:
             <div style="font-weight: 800; color: #294334; word-break: break-all; font-size: 0.92rem; margin-top: 4px;" id="gateOtpEmailText">user@example.com</div>
           </div>
 
           <!-- Active Code Banner (Instant Verification) -->
-          <div id="gateOtpDemoNotice" style="background: #F4F6F2; border: 1px solid #C8D6C0; border-radius: 8px; padding: 12px; margin: 14px 0; font-size: 0.86rem; color: #172B26; text-align: left; line-height: 1.5;">
+          <div id="gateOtpDemoNotice" style="background: #f4f6f2; border: 1px solid #dbe5dc; border-radius: 8px; padding: 12px; margin: 14px 0; font-size: 0.86rem; color: #172b26; text-align: left; line-height: 1.5;">
             🔔 <strong>Verification Code:</strong> 6-digit code will appear here.
           </div>
 
           <!-- 6-Digit OTP Box -->
           <div style="margin: 16px 0 10px; text-align: left;">
-            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #4B5E58; letter-spacing: 0.5px; margin-bottom: 6px;">ENTER 6-DIGIT OTP CODE</label>
-            <input type="text" id="gateEmailOtpBox" class="form-control" maxlength="6" placeholder="• • • • • •" autocomplete="one-time-code" style="text-align: center; font-size: 1.5rem; letter-spacing: 8px; font-weight: 800; padding: 10px; color: #172B26; height: 50px;" onkeypress="if(event.key==='Enter') verifyGateOtps()">
+            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #52665b; letter-spacing: 0.5px; margin-bottom: 6px;">ENTER 6-DIGIT OTP CODE</label>
+            <input type="text" id="gateEmailOtpBox" class="form-control" maxlength="6" placeholder="• • • • • •" autocomplete="one-time-code" style="text-align: center; font-size: 1.5rem; letter-spacing: 8px; font-weight: 800; padding: 10px; color: #172b26; height: 50px;" onkeypress="if(event.key==='Enter') verifyGateOtps()">
             <div id="gateEmailOtpError" style="color: #DC2626; font-size: 0.78rem; font-weight: 600; margin-top: 6px; display: none; line-height: 1.4;"></div>
           </div>
 
           <!-- Timer & Attempt Limits Row -->
-          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #4B5E58; margin-bottom: 16px; padding: 6px 4px; border-bottom: 1px solid #DCE3D8;">
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #52665b; margin-bottom: 16px; padding: 6px 4px; border-bottom: 1px solid #dbe5dc;">
             <div>⏳ Expires in: <strong id="gateOtpCountdown" style="color: #294334;">05:00</strong></div>
-            <div>Attempts left: <strong id="gateOtpAttemptsCount" style="color: #172B26;">3/3</strong></div>
+            <div>Attempts left: <strong id="gateOtpAttemptsCount" style="color: #172b26;">3/3</strong></div>
           </div>
 
           <!-- Submit & Helper Actions -->
@@ -226,317 +232,195 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- STEP 3 OF MASTER PLAN: MAIN STOREFRONT & PRODUCT SHOWCASE                 -->
+  <!-- STEP 3 OF MASTER PLAN: SHOPVERSE-INSPIRED STOREFRONT (8 SECTIONS)         -->
   <!-- ========================================================================= -->
   <div id="mainStorefrontApp" style="display: none; min-height: 100vh; flex-direction: column;">
-  <!-- Top Strip -->
-  <div class="top-strip">
-    <div>🏭 <strong>Ramdev Enterprise</strong> — Sangaria Ind. Area, Jodhpur (Raj.) | GST Registered Trader</div>
-    <div>
-      <a href="javascript:void(0)" onclick="toggleAuth(true); openModal('authModal');" style="color: #D9F78B; font-weight: 700;">📝 Register / Create Account</a>
-      <a href="javascript:void(0)" onclick="toggleAuth(false); openModal('authModal');">🔑 Sign In</a>
-      <a href="javascript:void(0)" onclick="openModal('trackOrderModal')">🚚 Live Track Order</a>
-      <a href="javascript:void(0)" onclick="openDeliveryPincodeModal()">📍 Check Pincode</a>
-      <a href="javascript:void(0)" onclick="openModal('complaintModal')">⚠️ Support</a>
-      
-    </div>
-  </div>
 
-  <!-- Header -->
-  <header class="site-header">
-    <div class="header-content">
-      <!-- Brand Logo -->
-      <a href="javascript:void(0)" class="brand-link" onclick="showHomePage()">
-        <img src="./assets/ramdev_feather_logo.jpg" alt="Ramdev Enterprise Logo" class="brand-logo-img">
-        <div class="brand-text">
-          <h1>Ramdev Enterprise</h1>
-          <p>Wholesale & Retail Plastics</p>
-        </div>
-      </a>
+  <!-- 1. HEADER & NAVIGATION -->
+  <header class="sv-header">
+    <a href="javascript:void(0)" class="sv-brand" onclick="showHomePage()">
+      <img src="./assets/ramdev_feather_logo.jpg" alt="Ramdev Enterprise">
+      <strong>Ramdev Enterprise</strong>
+    </a>
 
-      <!-- Pin Location -->
-      <button class="delivery-pin-btn" onclick="openDeliveryPincodeModal()" title="Choose your delivery pincode & logistics hub">
-        <span style="font-size: 1.2rem;">📍</span>
-        <div>
-          <div class="sub">Deliver to</div>
-          <div class="main" id="headerDeliveryLocationText">All India (Transport)</div>
-        </div>
+    <nav class="sv-nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#products">Shop</a>
+      <a href="#categories">Categories</a>
+      <a href="javascript:void(0)" onclick="openModal('trackOrderModal')">Track Order</a>
+      <a href="javascript:void(0)" onclick="openModal('complaintModal')">Help</a>
+    </nav>
+
+    <div class="sv-header-tools">
+      <form id="search" class="sv-search-form" role="search" onsubmit="event.preventDefault(); searchCatalog();">
+        <label for="searchInput">Find products</label>
+        <input id="searchInput" type="search" placeholder="Search products" oninput="handleSearchInputLive(this.value)">
+        <button type="submit">Search</button>
+      </form>
+
+      <button type="button" class="sv-pill-btn" onclick="handleAccountHeaderClick()">
+        <span id="userGreeting">Account</span>
       </button>
 
-      <!-- Prominent Search Bar -->
-      <div class="header-search">
-        <select class="search-select" id="searchCategorySelect" onchange="handleSelectCategory(this.value)">
-          <option value="all">All Categories</option>
-          <option value="bottle">1. Plastic Bottles</option>
-          <option value="diesel">2. Diesel Cans</option>
-          <option value="water">3. Water Cool Jars</option>
-          <option value="disposable">4. Disposable Items</option>
-          <option value="other">5. Other Cleaning</option>
-        </select>
-        <input type="text" id="searchInput" class="search-input"
-          placeholder="Search Standard Bottle, Threaded Bottle, Tap Dispenser Bottle, Diesel Can..."
-          onkeyup="if(event.key === 'Enter') searchCatalog()" oninput="handleSearchInputLive(this.value)">
-        <button class="search-btn" onclick="searchCatalog()" title="Search catalog">
-          <span style="font-size: 1.1rem;">🔍</span>
-        </button>
-      </div>
-
-      <!-- Wholesale vs Retail Portal Switch (Shown only for unverified guests) -->
-      <div class="rate-mode-box" id="headerPortalModeBox">
-        <div class="rate-mode-lbl">Portal:</div>
-        <div class="rate-toggle-pill">
-          <button id="retailToggleBtn" class="active" onclick="requestSwitchMode('retail')">Retail (1 Pc)</button>
-          <button id="wholesaleToggleBtn" onclick="requestSwitchMode('wholesale')">Wholesale <span id="wholesaleLockIcon">🔒</span></button>
-        </div>
-        <button class="portal-switch-btn" onclick="openPortalGateway()" title="Change Buyer Portal">🔄 Switch</button>
-      </div>
-
-      <!-- Retail Customer Store Badge (Shown for Retail ID - Wholesale switch is completely hidden) -->
-      <div class="header-retail-badge" id="headerRetailBadge" style="display: none;">
-        <span style="font-size: 1.2rem;">🛍️</span>
-        <div>
-          <div class="firm">Retail Customer Store</div>
-          <div class="gstin">Single Unit Shopping (1 Pc Orders)</div>
-        </div>
-      </div>
-
-      <!-- Verified Dealer Badge in Header -->
-      <div class="header-dealer-badge" id="headerDealerBadge" style="display: none;" onclick="openDealerProfileModal()" title="View Verified Trade Credentials">
-        <span>🏭</span>
-        <div>
-          <div class="firm" id="headerFirmName">Verified Dealer</div>
-          <div class="gstin" id="headerGstin">GST Active</div>
-        </div>
-      </div>
-
-      <!-- User Account -->
-      <button class="header-action-btn" onclick="handleAccountHeaderClick()">
-        <div class="sub" id="userGreeting">Hello, Sign In</div>
-        <div class="main">Account & Lists ▾</div>
-      </button>
-
-      <!-- Returns & Track Order -->
-      <button class="header-action-btn" onclick="openModal('trackOrderModal')">
-        <div class="sub">Returns</div>
-        <div class="main">& Orders</div>
-      </button>
-
-      <!-- Shopping Cart -->
-      <button class="cart-btn" onclick="openModal('cartModal')">
-        <span style="font-size: 1.3rem;">🛒</span>
-        <span class="cart-count" id="cartCountBadge">0</span>
-        <span style="font-weight: 700; font-size: 0.85rem;">Cart</span>
+      <button type="button" class="sv-cart-pill" onclick="openModal('cartModal')">
+        <span>🛒 Cart</span>
+        <span class="sv-cart-count" id="cartCountBadge">0</span>
       </button>
     </div>
   </header>
 
-  <!-- 5 Categories Bar -->
-  <section class="categories-strip-bar">
-    <div class="categories-strip-content">
-      <div class="cat-pill-item" id="cat-pill-bottle" onclick="filterCategory('bottle')">
-        <div class="cat-pill-circle"><img src="./assets/normal_plastic_bottle.jpg" alt="Plastic Bottles"></div>
-        <span class="cat-pill-label">1. Plastic Bottles</span>
+  <!-- MAIN 8-SECTION SHOPVERSE FLOW -->
+  <main class="sv-main">
+
+    <!-- Compact Account, Portal & Pincode Bar -->
+    <div class="sv-portal-bar">
+      <div class="sv-portal-left">
+        <!-- Wholesale vs Retail Portal Switch (Shown only for guests) -->
+        <div class="rate-mode-box" id="headerPortalModeBox">
+          <span class="rate-mode-lbl">Portal:</span>
+          <div class="rate-toggle-pill">
+            <button id="retailToggleBtn" class="active" onclick="requestSwitchMode('retail')">Retail (1 Pc)</button>
+            <button id="wholesaleToggleBtn" onclick="requestSwitchMode('wholesale')">Wholesale <span id="wholesaleLockIcon">🔒</span></button>
+          </div>
+          <button class="portal-switch-btn" onclick="openPortalGateway()">Switch</button>
+        </div>
+
+        <!-- Retail Customer Badge -->
+        <div class="header-retail-badge" id="headerRetailBadge" style="display: none;">
+          <span>🛍️</span>
+          <div>
+            <span class="firm">Retail Store</span> · <span class="gstin">1 Pc Orders</span>
+          </div>
+        </div>
+
+        <!-- Verified Dealer Badge -->
+        <div class="header-dealer-badge" id="headerDealerBadge" style="display: none;" onclick="openDealerProfileModal()" title="View Verified Trade Credentials">
+          <span>🏭</span>
+          <div>
+            <span class="firm" id="headerFirmName">Verified Dealer</span> · <span class="gstin" id="headerGstin">GST Active</span>
+          </div>
+        </div>
       </div>
-      <div class="cat-pill-item" id="cat-pill-diesel" onclick="filterCategory('diesel')">
-        <div class="cat-pill-circle"><img src="./assets/white_jerrycan_hdpe.jpg" alt="Diesel Cans"></div>
-        <span class="cat-pill-label">2. Diesel Cans</span>
-      </div>
-      <div class="cat-pill-item" id="cat-pill-water" onclick="filterCategory('water')">
-        <div class="cat-pill-circle"><img src="./assets/water_camper_tap.jpg" alt="Water Cool Jars"></div>
-        <span class="cat-pill-label">3. Water Cool Jars</span>
-      </div>
-      <div class="cat-pill-item" id="cat-pill-disposable" onclick="filterCategory('disposable')">
-        <div class="cat-pill-circle"><img src="./assets/disposable_food_containers.jpg" alt="Disposable Items"></div>
-        <span class="cat-pill-label">4. Disposable Items</span>
-      </div>
-      <div class="cat-pill-item" id="cat-pill-other" onclick="filterCategory('other')">
-        <div class="cat-pill-circle"><img src="./assets/spin_mop_bucket.jpg" alt="Cleaning & Other"></div>
-        <span class="cat-pill-label">5. Other Cleaning</span>
-      </div>
-      <div class="cat-pill-item" id="cat-pill-all" onclick="filterCategory('all')">
-        <div class="cat-pill-circle" style="background: #172B26; color: #D9F78B; font-size: 1.4rem;">📦</div>
-        <span class="cat-pill-label">All Products</span>
+
+      <div class="sv-portal-left">
+        <button type="button" class="sv-pill-btn" onclick="openDeliveryPincodeModal()">
+          <span>📍 Deliver to: <strong id="headerDeliveryLocationText">All India (Transport)</strong></span>
+        </button>
       </div>
     </div>
-  </section>
 
-  <!-- Secondary Subnav -->
-  <nav class="secondary-subnav">
-    <div class="secondary-subnav-content">
-      <a href="javascript:void(0)" class="subnav-link highlight" onclick="filterCategory('all')">☰ All 5 Categories</a>
-      <a href="javascript:void(0)" class="subnav-link" onclick="filterCategory('bottle')">Clear & Threaded Bottles</a>
-      <a href="javascript:void(0)" class="subnav-link" onclick="filterCategory('diesel')">Industrial Jerrycans & Cans</a>
-      <a href="javascript:void(0)" class="subnav-link" onclick="filterCategory('water')">Water Dispensers & Campers</a>
-      <a href="javascript:void(0)" class="subnav-link" onclick="filterCategory('disposable')">Disposable Packaging</a>
-      <a href="javascript:void(0)" class="subnav-link" onclick="filterCategory('other')">Spin Mops & Buckets</a>
-      <a href="javascript:void(0)" class="subnav-link" onclick="openDeliveryPincodeModal()">🚚 Freight & Bilty Hubs</a>
-      
-    </div>
-  </nav>
-
-  <!-- MAIN BODY -->
-  <main class="main-body-container">
-    <!-- Home Hero Banner -->
-    <section class="home-hero-banner" id="homeHeroBanner">
-      <h2>Factory Direct Plastics & Packaging — Wholesale & Retail</h2>
-      <p>Official Trading Portal for Ramdev Enterprise. Buy single units at transparent retail prices, or unlock direct manufacturer factory rates with verified GSTIN wholesale access.</p>
-      <div class="hero-features-strip">
-        <div class="hero-feat-chip">🏭 Direct Factory Pricing</div>
-        <div class="hero-feat-chip">🚚 Transport Bilty Pallet Booking</div>
-        <div class="hero-feat-chip">📦 100% Leak-Proof & Food Grade HDPE</div>
-        <div class="hero-feat-chip">📄 GST Tax Invoice with Chapter 3923 HSN</div>
+    <!-- 2. HERO PROMOTION BANNER -->
+    <section class="banner" id="homeHeroBanner" aria-labelledby="hero-title">
+      <span class="eyebrow">Factory Direct • Save up to 35%</span>
+      <h1 id="hero-title">Industrial Plastics &amp; Packaging</h1>
+      <p>Direct from Ramdev Enterprise, Jodhpur. Shop single-piece retail containers or unlock verified GSTIN wholesale slab rates with pan-India transport bilty dispatch.</p>
+      <div class="actions">
+        <a class="button" href="#products">Browse products</a>
+        <a class="button-outline-light" href="javascript:void(0)" onclick="openDeliveryPincodeModal()">Check Delivery Pincode</a>
       </div>
     </section>
 
-    <!-- 4-Tiles Showcase Grid -->
-    <section class="amazon-tiles-grid" id="homepageTilesSection">
-      <!-- Tile 1 -->
-      <div class="tile-card">
-        <h3>1. Plastic Bottles Collection</h3>
-        <div class="tile-quad-grid">
-          <div class="quad-item" onclick="openCategoryWithSub('bottle', 'normal')">
-            <div class="quad-img-box"><img src="./assets/normal_plastic_bottle.jpg" alt="Standard Bottle"></div>
-            <span class="quad-label">Standard Bottle</span>
-          </div>
-          <div class="quad-item" onclick="openCategoryWithSub('bottle', 'threading')">
-            <div class="quad-img-box"><img src="./assets/threading_bottle.jpg" alt="Threaded Bottle"></div>
-            <span class="quad-label">Threaded Bottle</span>
-          </div>
-          <div class="quad-item" onclick="openCategoryWithSub('bottle', 'nal')">
-            <div class="quad-img-box"><img src="./assets/nal_wali_bottle.jpg" alt="Tap Dispenser Bottle"></div>
-            <span class="quad-label">Tap Dispenser Bottle</span>
-          </div>
-          <div class="quad-item" onclick="filterCategory('bottle')">
-            <div class="quad-img-box"><span style="font-size: 1.8rem;">📦</span></div>
-            <span class="quad-label">All Bottles</span>
-          </div>
-        </div>
-        <a href="javascript:void(0)" class="tile-see-more" onclick="filterCategory('bottle')">Explore all Plastic Bottles ›</a>
-      </div>
+    <!-- 3. TRENDING CATEGORIES (CHIPS) -->
+    <section id="categories">
+      <h2>Trending Categories</h2>
+      <ul class="chips">
+        <li class="cat-pill-item active" id="cat-pill-all" onclick="filterCategory('all')">All Products</li>
+        <li class="cat-pill-item" id="cat-pill-bottle" onclick="filterCategory('bottle')">Plastic Bottles</li>
+        <li class="cat-pill-item" id="cat-pill-diesel" onclick="filterCategory('diesel')">Diesel Cans</li>
+        <li class="cat-pill-item" id="cat-pill-water" onclick="filterCategory('water')">Water Cool Jars</li>
+        <li class="cat-pill-item" id="cat-pill-disposable" onclick="filterCategory('disposable')">Disposable Items</li>
+        <li class="cat-pill-item" id="cat-pill-other" onclick="filterCategory('other')">Other Cleaning</li>
+      </ul>
+    </section>
 
-      <!-- Tile 2 -->
-      <div class="tile-card">
-        <h3>2. Diesel & Industrial Cans</h3>
-        <div class="tile-quad-grid">
-          <div class="quad-item" onclick="filterCategory('diesel')">
-            <div class="quad-img-box"><img src="./assets/white_jerrycan_hdpe.jpg" alt="White HDPE Can"></div>
-            <span class="quad-label">HDPE White Jerrycan</span>
+    <!-- 4. FEATURED OFFERS -->
+    <section id="featuredOffers">
+      <h2>Featured offers</h2>
+      <div class="grid">
+        <article class="card offer-card" onclick="requestSwitchMode('wholesale')">
+          <div>
+            <h3>Wholesale Bulk Lots</h3>
+            <p>Factory direct GSTIN pricing with Transport Bilty pallet booking (25–500+ units).</p>
           </div>
-          <div class="quad-item" onclick="filterCategory('diesel')">
-            <div class="quad-img-box"><img src="./assets/blue_diesel_jerrycan.jpg" alt="20L Heavy Diesel Can"></div>
-            <span class="quad-label">20L Diesel Can</span>
+          <span class="offer-meta">Minimum 30% wholesale margin ›</span>
+        </article>
+        <article class="card offer-card" onclick="filterCategory('bottle')">
+          <div>
+            <h3>Leak-Proof Bottles &amp; Cans</h3>
+            <p>Food-grade Virgin PET &amp; Heavy HDPE containers shipped nationwide from Jodhpur.</p>
           </div>
-          <div class="quad-item" onclick="filterCategory('diesel')">
-            <div class="quad-img-box"><span style="font-size: 1.8rem;">⛽</span></div>
-            <span class="quad-label">Chemical Safe</span>
-          </div>
-          <div class="quad-item" onclick="filterCategory('diesel')">
-            <div class="quad-img-box"><span style="font-size: 1.8rem;">🔒</span></div>
-            <span class="quad-label">Tamper Seals</span>
-          </div>
-        </div>
-        <a href="javascript:void(0)" class="tile-see-more" onclick="filterCategory('diesel')">Explore Industrial Cans ›</a>
-      </div>
-
-      <!-- Tile 3 -->
-      <div class="tile-card">
-        <h3>3. Water Cool Jars & Campers</h3>
-        <div class="tile-quad-grid">
-          <div class="quad-item" onclick="filterCategory('water')">
-            <div class="quad-img-box"><img src="./assets/water_camper_tap.jpg" alt="Amber Water Camper"></div>
-            <span class="quad-label">Amber Water Camper</span>
-          </div>
-          <div class="quad-item" onclick="filterCategory('water')">
-            <div class="quad-img-box"><img src="./assets/nal_wali_bottle.jpg" alt="Dispenser Bottle"></div>
-            <span class="quad-label">Compact Tap Camper</span>
-          </div>
-          <div class="quad-item" onclick="filterCategory('water')">
-            <div class="quad-img-box"><span style="font-size: 1.8rem;">🚰</span></div>
-            <span class="quad-label">Push-Tap Design</span>
-          </div>
-          <div class="quad-item" onclick="filterCategory('water')">
-            <div class="quad-img-box"><span style="font-size: 1.8rem;">❄️</span></div>
-            <span class="quad-label">Cooling Insulation</span>
-          </div>
-        </div>
-        <a href="javascript:void(0)" class="tile-see-more" onclick="filterCategory('water')">Explore Water Cool Jars ›</a>
-      </div>
-
-      <!-- Tile 4 -->
-      <div class="tile-card">
-        <h3>4. Disposable & Cleaning Range</h3>
-        <div class="tile-quad-grid">
-          <div class="quad-item" onclick="filterCategory('disposable')">
-            <div class="quad-img-box"><img src="./assets/disposable_food_containers.jpg" alt="Disposable Food Boxes"></div>
-            <span class="quad-label">Meal Containers</span>
-          </div>
-          <div class="quad-item" onclick="filterCategory('other')">
-            <div class="quad-img-box"><img src="./assets/spin_mop_bucket.jpg" alt="Spin Mop Bucket"></div>
-            <span class="quad-label">360° Spin Mop</span>
-          </div>
-          <div class="quad-item" onclick="filterCategory('disposable')">
-            <div class="quad-img-box"><span style="font-size: 1.8rem;">🍽️</span></div>
-            <span class="quad-label">Plastic Glasses</span>
-          </div>
-          <div class="quad-item" onclick="filterCategory('other')">
-            <div class="quad-img-box"><span style="font-size: 1.8rem;">🧹</span></div>
-            <span class="quad-label">Microfiber Heads</span>
-          </div>
-        </div>
-        <a href="javascript:void(0)" class="tile-see-more" onclick="filterCategory('all')">View All Wholesale Lots ›</a>
+          <span class="offer-meta">Explore 1 Pc retail deals ›</span>
+        </article>
       </div>
     </section>
 
-    <!-- Dedicated Category Products View -->
-    <section class="category-products-view" id="categoryProductsView">
-      <div class="category-top-nav-bar">
-        <button class="btn-back-home" onclick="showHomePage()">← Back to Homepage</button>
-        <div class="breadcrumbs-box">
-          Home › <span id="breadcrumbCurrentCat">1. Plastic Bottles Range</span>
-        </div>
-      </div>
-
-      <div class="catalog-section-bar" id="productsCatalogSection">
+    <!-- 5. POPULAR PRODUCTS (DIRECTLY ON HOMEPAGE + LIVE SEARCH FILTERING) -->
+    <section id="products">
+      <div class="sv-products-head">
         <div>
-          <h2 id="catalogTitleHeading">📦 1. Plastic Bottles Range</h2>
-          <p class="catalog-subtext" id="catalogSubtext">
-            Showing Standard Bottle, Threaded Bottle & Tap Dispenser Bottle with photo, price & MOQ.
+          <h2 id="catalogTitleHeading">Popular Products</h2>
+          <p id="catalogSubtext" style="margin: 0; font-size: 0.9rem; color: #52665b;">
+            Factory tested plastic ware with live retail &amp; wholesale rates.
           </p>
         </div>
 
-        <!-- Sub-Filter Chips for Category 1 -->
-        <div class="bottle-subcat-chips" id="bottleSubcatChips">
-          <button class="chip-btn active" id="chip-all" onclick="filterBottleSub('all')">All Bottles</button>
-          <button class="chip-btn" id="chip-normal" onclick="filterBottleSub('normal')">Standard Bottle</button>
-          <button class="chip-btn" id="chip-threading" onclick="filterBottleSub('threading')">Threaded Bottle</button>
-          <button class="chip-btn" id="chip-nal" onclick="filterBottleSub('nal')">Tap Dispenser Bottle</button>
-        </div>
-      </div>
-
-      <!-- Catalog Toolbar -->
-      <div class="catalog-toolbar-bar" id="catalogToolbarBar">
-        <div class="catalog-toolbar-left">
-          <span class="catalog-count-pill" id="catalogResultCountBadge">Showing 8 Products</span>
-          <button class="stock-filter-btn" id="filterInStockBtn" onclick="toggleInStockFilter()">
-            <span>📦</span> Only In-Stock Items
-          </button>
-        </div>
-        <div class="catalog-sort-box">
-          <label for="catalogSortSelect">Sort By:</label>
-          <select id="catalogSortSelect" class="catalog-sort-select" onchange="sortCatalog(this.value)">
-            <option value="featured">Featured / Best Match</option>
+        <div class="sv-toolbar" id="catalogToolbarBar">
+          <span id="catalogResultCountBadge" style="font-size: 0.84rem; font-weight: 700; color: #52665b;">Showing 8 Products</span>
+          <button class="stock-filter-btn" id="filterInStockBtn" onclick="toggleInStockFilter()">Only In-Stock</button>
+          <select id="catalogSortSelect" class="catalog-sort-select" onchange="sortCatalog(this.value)" aria-label="Sort products">
+            <option value="featured">Featured</option>
             <option value="price-asc">Price: Low to High</option>
             <option value="price-desc">Price: High to Low</option>
-            <option value="rating">Highest Customer Rating</option>
+            <option value="rating">Top Rated</option>
           </select>
         </div>
       </div>
 
-      <!-- Dynamic Product Cards Grid -->
-      <div class="product-grid" id="productCardGrid">
-        <!-- Rendered dynamically by JavaScript -->
+      <!-- Sub-Filter Chips for Plastic Bottles -->
+      <div class="bottle-subcat-chips" id="bottleSubcatChips">
+        <button class="chip-btn active" id="chip-all" onclick="filterBottleSub('all')">All Bottles</button>
+        <button class="chip-btn" id="chip-normal" onclick="filterBottleSub('normal')">Standard Bottle</button>
+        <button class="chip-btn" id="chip-threading" onclick="filterBottleSub('threading')">Threaded Bottle</button>
+        <button class="chip-btn" id="chip-nal" onclick="filterBottleSub('nal')">Tap Dispenser Bottle</button>
+      </div>
+
+      <p id="search-status" role="status"></p>
+
+      <!-- Dynamic 8-Product Grid -->
+      <div class="grid" id="productCardGrid">
+        <!-- Rendered dynamically by js/app.js -->
       </div>
     </section>
+
+    <!-- 6. SECONDARY SALE / WHOLESALE BANNER -->
+    <section class="banner">
+      <span class="eyebrow">Wholesale GSTIN Portal Live Now</span>
+      <h2>Bulk Factory Cartons &amp; Bilty</h2>
+      <p>Get automated Chapter 3923 HSN GST Tax Proforma Invoices and volume slab discounts across Rajasthan &amp; Pan-India transport hubs.</p>
+      <div class="actions">
+        <a class="button" href="javascript:void(0)" onclick="requestSwitchMode('wholesale')">Unlock Wholesale Rates</a>
+      </div>
+    </section>
+
+    <!-- 7. OUR BLOGS / BUYING GUIDES -->
+    <section id="blog">
+      <h2>Our Blogs</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Virgin PET vs HDPE: Choosing the Right Plastic Bottle</h3>
+          <time datetime="2026-10-10">10 October 2026</time>
+        </article>
+        <article class="card">
+          <h3>How Transport Bilty Works for Wholesale Bulk Lots</h3>
+          <time datetime="2026-10-18">18 October 2026</time>
+        </article>
+        <article class="card">
+          <h3>Leak-Proof Storage Tips for 20L Diesel Jerrycans</h3>
+          <time datetime="2026-10-25">25 October 2026</time>
+        </article>
+      </div>
+    </section>
+
   </main>
 
   <!-- MODALS -->
@@ -734,7 +618,7 @@
     <div class="modal-card modal-card-lg">
       <div class="modal-head">
         <div>
-          <span id="quickViewCatTag" style="font-size: 0.72rem; color: #D9F78B; font-weight: 700; text-transform: uppercase;">Category</span>
+          <span id="quickViewCatTag" style="font-size: 0.72rem; color: #d9f78b; font-weight: 700; text-transform: uppercase;">Category</span>
           <h3 id="quickViewTitle" style="color: #FFF; font-size: 1.15rem; margin-top: 2px;">Product Technical Specifications</h3>
         </div>
         <button class="modal-close" onclick="closeModal('productQuickViewModal')">×</button>
@@ -1061,7 +945,7 @@
       </div>
       <div class="modal-body">
         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-          <div id="userInitialChar" style="width: 48px; height: 48px; border-radius: 50%; background: #172B26; color: #D9F78B; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800;">U</div>
+          <div id="userInitialChar" style="width: 48px; height: 48px; border-radius: 50%; background: #172b26; color: #d9f78b; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800;">U</div>
           <div>
             <h4 id="userAccName" style="font-size: 1.05rem; font-weight: 800; color: #0F172A;">Ramesh Sharma</h4>
             <span style="background: #DCFCE7; color: #166534; font-size: 0.72rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">✔ OTP Verified Customer</span>
@@ -1126,37 +1010,23 @@
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="main-footer">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h4>Ramdev Enterprise</h4>
-        <p>Manufacturer and distributor of heavy-duty Jerrycans, airtight plastic bottles, water dispensers, and commercial plastic ware in Rajasthan.</p>
-        <p style="margin-top: 8px; color: #D9F78B; font-weight: 700;">GSTIN: 08AABCR1234F1Z8</p>
-      </div>
-      <div class="footer-col">
-        <h4>Godown & Works</h4>
-        <p>Plot No. 42-B, Industrial Area Phase II, Sangaria Bypass, Jodhpur, Rajasthan 342005</p>
-        <p style="margin-top: 6px;">📞 +91 98290 12345 / 94141 67890</p>
-        <p>✉️ sales@ramdeventerprise.in</p>
-      </div>
-      <div class="footer-col">
-        <h4>Logistics & Bilty</h4>
-        <p>Doorstep delivery via Delhivery / BlueDart for retail.</p>
-        <p style="margin-top: 6px;">Consignment Pallet Transport via Jaipur Golden, TCI Express, and V-Trans for wholesale dealer lots.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Quick Access</h4>
-        <a href="javascript:void(0)" onclick="filterCategory('bottle')">Plastic Bottles Range</a>
-        <a href="javascript:void(0)" onclick="filterCategory('diesel')">Diesel Jerrycans</a>
-        <a href="javascript:void(0)" onclick="filterCategory('water')">Water Cool Jars</a>
-        <a href="javascript:void(0)" onclick="openModal('trackOrderModal')">Live Order Tracker</a>
-        
-      </div>
+  <!-- 8. FOOTER (CLEAN SHOPVERSE BORDERED FOOTER) -->
+  <footer id="about" class="sv-footer">
+    <div>
+      <strong>Ramdev Enterprise</strong>
+      <p>Plot No. 42-B, Industrial Area Phase II, Sangaria Bypass, Jodhpur, Rajasthan 342005</p>
+      <p>GSTIN: <strong>08AABCR1234F1Z8</strong> · 📞 +91 98290 12345 · ✉️ sales@ramdeventerprise.in</p>
+      <small>© 2026 Ramdev Enterprise. All rights reserved.</small>
     </div>
-    <div class="footer-bottom">
-      <div>© 2026 Ramdev Enterprise. All Rights Reserved. QUALITY PLASTICS FOR A BRIGHTER TOMORROW.</div>
-      <div>Designed for Wholesale Dealers & Retail Consumers.</div>
+    <div>
+      <p class="sv-footer-links">
+        <a href="#products" onclick="filterCategory('all')">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="javascript:void(0)" onclick="openModal('trackOrderModal')">Track Order</a>
+        <a href="javascript:void(0)" onclick="openDeliveryPincodeModal()">Check Pincode</a>
+        <a href="javascript:void(0)" onclick="openModal('complaintModal')">Support</a>
+      </p>
+      <p style="font-size: 0.82rem;">Retail Courier (Delhivery / BlueDart) · Wholesale Transport Bilty (Jaipur Golden, TCI, V-Trans)</p>
     </div>
   </footer>
 
@@ -1165,11 +1035,11 @@
   <!-- SCRIPT LOGIC (MODULAR, SELF-DOCUMENTING ARCHITECTURE) -->
 
   <!-- EXTERNAL JAVASCRIPT ENGINE -->
-  <script src="js/app.js?v=5.0"></script>
+  <script src="js/app.js?v=6.0"></script>
 
   <!-- FIREBASE CONFIGURATION & MODULAR AUTH ENGINE (v10) -->
-  <script src="js/firebase-config.js?v=5.0"></script>
-  <script type="module" src="js/firebase-auth.js?v=5.0"></script>
+  <script src="js/firebase-config.js?v=6.0"></script>
+  <script type="module" src="js/firebase-auth.js?v=6.0"></script>
 </body>
 
 </html>

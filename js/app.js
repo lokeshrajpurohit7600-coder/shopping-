@@ -367,84 +367,64 @@
 
         if (isWholesale) {
           html += `
-            <article class="p-card" data-cat="${p.cat}" data-sub="${p.sub}" id="card-prod-${p.id}">
-              <span class="badge-deal">${p.badgeDeal}</span>
-              <span class="badge-moq" id="moq-${p.id}" style="background: #DCFCE7; color: #166534;">MOQ: ${p.wholesaleMoq} Pcs</span>
-              <span class="badge-stock ${stockBadgeClass}" id="stock-badge-${p.id}">${stockText}</span>
-              <div class="p-img-box" onclick="openProductQuickView(${p.id})" title="Click to view full technical specs & bulk rates">
+            <article class="card p-card" data-cat="${p.cat}" data-sub="${p.sub}" id="card-prod-${p.id}">
+              <div class="p-card-top">
+                <span class="badge-deal">${p.badgeDeal}</span>
+                <span class="badge-moq" id="moq-${p.id}">MOQ: ${p.wholesaleMoq} Pcs</span>
+              </div>
+              <div class="p-img-box" onclick="openProductQuickView(${p.id})" title="View specs & bulk slabs">
                 <img src="${p.img}" alt="${p.title}" id="card-img-${p.id}" onerror="this.onerror=null; this.src='./assets/ramdev_feather_logo.jpg';">
               </div>
-              <div class="p-body">
-                <span class="p-category-tag">${p.catTag}</span>
-                <h4 class="p-title" onclick="openProductQuickView(${p.id})" title="Click for specifications">${p.title}</h4>
-                <div class="p-ratings">
-                  <span class="stars">★★★★★</span>
-                  <span class="rating-num">${p.rating} (${p.ratingCount} ratings)</span>
-                </div>
-                <div class="p-price-box">
-                  <div class="price-row">
-                    <span class="price-label" id="price-lbl-${p.id}" style="font-size: 0.8rem; font-weight: 700; color: #047857;">Wholesale Factory Rate:</span>
-                    <span class="price-curr">₹</span>
-                    <span class="price-amount" id="price-${p.id}">${p.wholesalePrice}</span>
-                    <span class="price-unit" id="unit-${p.id}">${p.wholesaleUnit}</span>
-                  </div>
-                  <div class="wholesale-verified-bar" id="verified-bar-${p.id}">
-                    <span>✅ Factory Direct Rate • Minimum Order: <strong>${p.wholesaleMoq} Pcs</strong></span>
-                  </div>
-                </div>
-                <div class="p-delivery" id="delivery-${p.id}">${p.wholesaleDelivery}</div>
-                <div class="p-actions">
-                  <button class="btn-cart" id="btn-cart-${p.id}" onclick="handleAddToCart(${p.id})">Add ${p.wholesaleMoq} Pcs to Cart</button>
-                  <button class="btn-buy" id="btn-buy-${p.id}" onclick="handleBuyNow(${p.id})">Order Bulk Lot (${p.wholesaleMoq} Pcs)</button>
-                  <button class="btn-specs" onclick="openProductQuickView(${p.id})">🔍 Specs & Slabs</button>
-                  <button class="btn-wa" onclick="inquireWhatsApp(${p.id})">💬 Inquire on WhatsApp</button>
-                </div>
+              <span class="p-category-tag">${p.catTag}</span>
+              <h3 class="p-title" onclick="openProductQuickView(${p.id})">${p.title}</h3>
+              <div class="p-price-line">
+                <strong id="price-${p.id}">₹${p.wholesalePrice}</strong>
+                <del>₹${p.retailPrice}</del>
+                <span class="p-unit" id="unit-${p.id}">${p.wholesaleUnit}</span>
+              </div>
+              <div class="p-stock-line ${stockBadgeClass}" id="stock-badge-${p.id}">${stockText} · ★ ${p.rating} (${p.ratingCount})</div>
+              <div class="wholesale-verified-bar" id="verified-bar-${p.id}">
+                ✅ Factory Direct Rate · Min Order: ${p.wholesaleMoq} Pcs
+              </div>
+              <div class="p-actions">
+                <button class="btn-cart" id="btn-cart-${p.id}" onclick="handleAddToCart(${p.id})">Add ${p.wholesaleMoq} Pcs</button>
+                <button class="btn-buy" id="btn-buy-${p.id}" onclick="handleBuyNow(${p.id})">Order Lot</button>
+                <button class="btn-specs" onclick="openProductQuickView(${p.id})">Specs &amp; Slabs</button>
+                <button class="btn-wa" onclick="inquireWhatsApp(${p.id})">WhatsApp</button>
               </div>
             </article>
           `;
         } else {
-          // Retail Mode
           html += `
-            <article class="p-card" data-cat="${p.cat}" data-sub="${p.sub}" id="card-prod-${p.id}">
-              <span class="badge-deal">${p.badgeDeal}</span>
-              <span class="badge-moq" id="moq-${p.id}">MOQ: 1 Pc</span>
-              <span class="badge-stock ${stockBadgeClass}" id="stock-badge-${p.id}">${stockText}</span>
-              <div class="p-img-box" onclick="openProductQuickView(${p.id})" title="Click to view full technical specs & bulk rates">
+            <article class="card p-card" data-cat="${p.cat}" data-sub="${p.sub}" id="card-prod-${p.id}">
+              <div class="p-card-top">
+                <span class="badge-deal">${p.badgeDeal}</span>
+                <span class="badge-moq" id="moq-${p.id}">MOQ: 1 Pc</span>
+              </div>
+              <div class="p-img-box" onclick="openProductQuickView(${p.id})" title="View specs & bulk slabs">
                 <img src="${p.img}" alt="${p.title}" id="card-img-${p.id}" onerror="this.onerror=null; this.src='./assets/ramdev_feather_logo.jpg';">
               </div>
-              <div class="p-body">
-                <span class="p-category-tag">${p.catTag}</span>
-                <h4 class="p-title" onclick="openProductQuickView(${p.id})" title="Click for specifications">${p.title}</h4>
-                <div class="p-ratings">
-                  <span class="stars">★★★★★</span>
-                  <span class="rating-num">${p.rating} (${p.ratingCount} ratings)</span>
+              <span class="p-category-tag">${p.catTag}</span>
+              <h3 class="p-title" onclick="openProductQuickView(${p.id})">${p.title}</h3>
+              <div class="p-price-line">
+                <strong id="price-${p.id}">₹${p.retailPrice}</strong>
+                <del id="mrp-box-${p.id}">₹${p.retailMrp}</del>
+                <span class="p-unit" id="unit-${p.id}">${p.retailUnit}</span>
+              </div>
+              <div class="p-stock-line ${stockBadgeClass}" id="stock-badge-${p.id}">${stockText} · ★ ${p.rating} (${p.ratingCount})</div>
+              ${(getCurrentUser() && getCurrentUser().portal === 'retail') ? `
+                <div class="wholesale-verified-bar">✔ Direct Retail Savings: ₹${p.retailMrp - p.retailPrice} off</div>
+              ` : `
+                <div class="wholesale-lock-bar" id="lock-bar-${p.id}">
+                  <span>🔒 Wholesale Locked</span>
+                  <button class="btn-unlock-text" onclick="requestSwitchMode('wholesale')">Unlock</button>
                 </div>
-                <div class="p-price-box">
-                  <div class="mrp-line" id="mrp-box-${p.id}">M.R.P.: <del>₹${p.retailMrp}</del></div>
-                  <div class="price-row">
-                    <span class="price-label" id="price-lbl-${p.id}">Retail:</span>
-                    <span class="price-curr">₹</span>
-                    <span class="price-amount" id="price-${p.id}">${p.retailPrice}</span>
-                    <span class="price-unit" id="unit-${p.id}">${p.retailUnit}</span>
-                  </div>
-                  ${(getCurrentUser() && getCurrentUser().portal === 'retail') ? `
-                    <div style="font-size: 0.74rem; color: #166534; font-weight: 700; margin-top: 4px; background: #DCFCE7; padding: 3px 6px; border-radius: 4px;">
-                      ✔ Direct Doorstep Retail Purchase (Save ₹${p.retailMrp - p.retailPrice})
-                    </div>
-                  ` : `
-                    <div class="wholesale-lock-bar" id="lock-bar-${p.id}">
-                      <span class="lock-txt">🔒 Wholesale Rate: <strong>Locked</strong></span>
-                      <button class="btn-unlock-text" onclick="requestSwitchMode('wholesale')">Verify Dealer Access</button>
-                    </div>
-                  `}
-                </div>
-                <div class="p-delivery" id="delivery-${p.id}">${p.retailDelivery}</div>
-                <div class="p-actions">
-                  <button class="btn-cart" id="btn-cart-${p.id}" onclick="handleAddToCart(${p.id})">Add to Cart</button>
-                  <button class="btn-buy" id="btn-buy-${p.id}" onclick="handleBuyNow(${p.id})">Buy Now</button>
-                  <button class="btn-specs" onclick="openProductQuickView(${p.id})">🔍 Specs & Slabs</button>
-                  <button class="btn-wa" onclick="inquireWhatsApp(${p.id})">💬 Inquire on WhatsApp</button>
-                </div>
+              `}
+              <div class="p-actions">
+                <button class="btn-cart" id="btn-cart-${p.id}" onclick="handleAddToCart(${p.id})">Add to Cart</button>
+                <button class="btn-buy" id="btn-buy-${p.id}" onclick="handleBuyNow(${p.id})">Buy Now</button>
+                <button class="btn-specs" onclick="openProductQuickView(${p.id})">Specs &amp; Slabs</button>
+                <button class="btn-wa" onclick="inquireWhatsApp(${p.id})">WhatsApp</button>
               </div>
             </article>
           `;
@@ -742,27 +722,31 @@
     }
 
     // --- MODULE 6: NAVIGATION, CATEGORY FILTERING & SEARCH ENGINE ---
-    // Switches between Homepage Tiles and Dedicated Category Views,
-    // handles category circle clicks, subcategory chips, and debounced live search.
+    // Keeps the unified 8-section ShopVerse homepage visible while filtering
+    // category chips, bottle subcategories, and live product search in place.
     function showHomePage() {
       if (!enforceAuthGuard()) return;
-      const prodView = document.getElementById('categoryProductsView');
-      if (prodView) prodView.style.display = 'none';
-
-      const tiles = document.getElementById('homepageTilesSection');
-      if (tiles) tiles.style.display = 'grid';
-      const hero = document.getElementById('homeHeroBanner');
-      if (hero) hero.style.display = 'block';
 
       document.querySelectorAll('.cat-pill-item').forEach(el => el.classList.remove('active'));
+      const pillAll = document.getElementById('cat-pill-all');
+      if (pillAll) pillAll.classList.add('active');
 
-      const sel = document.getElementById('searchCategorySelect');
-      if (sel) sel.value = 'all';
       const searchInput = document.getElementById('searchInput');
       if (searchInput) searchInput.value = '';
+      const searchStatus = document.getElementById('search-status');
+      if (searchStatus) searchStatus.textContent = '';
+
+      const chips = document.getElementById('bottleSubcatChips');
+      if (chips) chips.style.display = 'none';
+
+      const title = document.getElementById('catalogTitleHeading');
+      const subtext = document.getElementById('catalogSubtext');
+      if (title) title.textContent = 'Popular Products';
+      if (subtext) subtext.textContent = 'Factory tested plastic ware with live retail & wholesale rates.';
 
       currentFilterCat = 'all';
       currentFilterSub = 'all';
+      renderProductCards();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -770,63 +754,51 @@
       currentFilterCat = cat;
       currentFilterSub = 'all';
 
-      const prodView = document.getElementById('categoryProductsView');
-      if (prodView) prodView.style.display = 'block';
-      const tiles = document.getElementById('homepageTilesSection');
-      if (tiles) tiles.style.display = 'none';
-      const hero = document.getElementById('homeHeroBanner');
-      if (hero) hero.style.display = 'none';
-
       document.querySelectorAll('.cat-pill-item').forEach(el => el.classList.remove('active'));
       const activePill = document.getElementById('cat-pill-' + cat);
       if (activePill) activePill.classList.add('active');
 
-      const sel = document.getElementById('searchCategorySelect');
-      if (sel) sel.value = cat;
-
       const chips = document.getElementById('bottleSubcatChips');
       const title = document.getElementById('catalogTitleHeading');
       const subtext = document.getElementById('catalogSubtext');
-      const breadcrumb = document.getElementById('breadcrumbCurrentCat');
+      const searchStatus = document.getElementById('search-status');
+      if (searchStatus) searchStatus.textContent = '';
 
       document.querySelectorAll('.chip-btn').forEach(btn => btn.classList.remove('active'));
       const chipAll = document.getElementById('chip-all');
       if (chipAll) chipAll.classList.add('active');
 
       if (cat === 'bottle') {
-        chips.style.display = 'flex';
-        title.textContent = '📦 1. Plastic Bottles Range';
-        subtext.textContent = 'Showing Standard Bottle, Threaded Bottle & Tap Dispenser Bottle with photo, price & MOQ.';
-        if (breadcrumb) breadcrumb.textContent = '1. Plastic Bottles Range';
+        if (chips) chips.style.display = 'flex';
+        if (title) title.textContent = 'Plastic Bottles Range';
+        if (subtext) subtext.textContent = 'Standard Bottle, Threaded Bottle & Tap Dispenser Bottle.';
       } else if (cat === 'diesel') {
-        chips.style.display = 'none';
-        title.textContent = '⛽ 2. Diesel & Industrial Cans';
-        subtext.textContent = 'Heavy duty 5L, 10L, 20L leak-proof diesel jerrycans with tamper seals.';
-        if (breadcrumb) breadcrumb.textContent = '2. Diesel & Industrial Cans';
+        if (chips) chips.style.display = 'none';
+        if (title) title.textContent = 'Diesel & Industrial Cans';
+        if (subtext) subtext.textContent = 'Heavy duty 10L & 20L leak-proof HDPE diesel jerrycans.';
       } else if (cat === 'water') {
-        chips.style.display = 'none';
-        title.textContent = '🚰 3. Water Cool Jars & Campers';
-        subtext.textContent = 'Un-breakable amber water dispensers with tap and cooling body.';
-        if (breadcrumb) breadcrumb.textContent = '3. Water Cool Jars & Campers';
+        if (chips) chips.style.display = 'none';
+        if (title) title.textContent = 'Water Cool Jars & Campers';
+        if (subtext) subtext.textContent = 'Un-breakable insulated water dispensers with push tap.';
       } else if (cat === 'disposable') {
-        chips.style.display = 'none';
-        title.textContent = '🍽️ 4. Disposable Items';
-        subtext.textContent = 'Food packaging boxes, disposable plastic cups, and meal trays.';
-        if (breadcrumb) breadcrumb.textContent = '4. Disposable Items';
+        if (chips) chips.style.display = 'none';
+        if (title) title.textContent = 'Disposable Items';
+        if (subtext) subtext.textContent = 'Food-grade takeaway containers and packaging sets.';
       } else if (cat === 'other') {
-        chips.style.display = 'none';
-        title.textContent = '🧹 5. Other Cleaning & Plastic Items';
-        subtext.textContent = 'Magic spin mop sets, buckets, and household plastic tools.';
-        if (breadcrumb) breadcrumb.textContent = '5. Other Cleaning Items';
+        if (chips) chips.style.display = 'none';
+        if (title) title.textContent = 'Other Cleaning & Plastic Items';
+        if (subtext) subtext.textContent = '360° spin mop buckets and microfiber cleaning tools.';
       } else {
-        chips.style.display = 'none';
-        title.textContent = '📦 All 5 Categories Catalog';
-        subtext.textContent = 'Explore our full wholesale & retail range.';
-        if (breadcrumb) breadcrumb.textContent = 'All Products & Categories';
+        if (chips) chips.style.display = 'none';
+        if (title) title.textContent = 'Popular Products';
+        if (subtext) subtext.textContent = 'Factory tested plastic ware with live retail & wholesale rates.';
       }
 
       renderProductCards();
-      window.scrollTo({ top: 110, behavior: 'smooth' });
+      const prodSection = document.getElementById('products');
+      if (prodSection && prodSection.scrollIntoView) {
+        prodSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     function openCategoryWithSub(cat, sub) {
@@ -836,8 +808,7 @@
 
     function filterBottleSub(sub) {
       currentFilterSub = sub;
-      const prodView = document.getElementById('categoryProductsView');
-      if (prodView && prodView.style.display === 'none') {
+      if (currentFilterCat !== 'bottle') {
         filterCategory('bottle');
       }
 
@@ -851,53 +822,53 @@
 
     function handleSelectCategory(cat) { filterCategory(cat); }
 
-    function searchCatalog() {
-      const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      if (!q) { alert('Please enter a product name to search'); return; }
+    function applyLiveSearchFilter(scrollToProducts) {
+      const searchInputEl = document.getElementById('searchInput');
+      const q = searchInputEl ? searchInputEl.value.toLowerCase().trim() : '';
+      const statusEl = document.getElementById('search-status');
 
-      const prodView = document.getElementById('categoryProductsView');
-      if (prodView) prodView.style.display = 'block';
-      const tiles = document.getElementById('homepageTilesSection');
-      if (tiles) tiles.style.display = 'none';
-      const hero = document.getElementById('homeHeroBanner');
-      if (hero) hero.style.display = 'none';
-
-      document.querySelectorAll('.cat-pill-item').forEach(el => el.classList.remove('active'));
-      const chips = document.getElementById('bottleSubcatChips');
-      if (chips) chips.style.display = 'none';
-
-      const title = document.getElementById('catalogTitleHeading');
-      const subtext = document.getElementById('catalogSubtext');
-      const breadcrumb = document.getElementById('breadcrumbCurrentCat');
-
-      title.textContent = `🔍 Search Results for: "${q}"`;
-      if (breadcrumb) breadcrumb.textContent = `Search: "${q}"`;
+      if (!q) {
+        if (statusEl) statusEl.textContent = '';
+        renderProductCards();
+        return;
+      }
 
       currentFilterCat = 'all';
       currentFilterSub = 'all';
       renderProductCards();
 
-      // Filter rendered cards by query
       let matched = 0;
-      document.querySelectorAll('.p-card').forEach(c => {
-        if (c.innerText.toLowerCase().includes(q)) {
-          c.style.display = 'flex';
-          matched++;
-        } else {
-          c.style.display = 'none';
-        }
+      document.querySelectorAll('#productCardGrid .p-card').forEach(c => {
+        const text = (c.innerText || c.textContent || '').toLowerCase();
+        const isMatch = text.includes(q);
+        c.hidden = !isMatch;
+        if (isMatch) matched++;
       });
 
-      subtext.textContent = `Found ${matched} product(s) matching "${q}".`;
-      window.scrollTo({ top: 110, behavior: 'smooth' });
+      if (statusEl) {
+        statusEl.textContent = `${matched} matching ${matched === 1 ? 'product' : 'products'}.`;
+      }
+      const countEl = document.getElementById('catalogResultCountBadge');
+      if (countEl) countEl.textContent = `Showing ${matched} Product${matched !== 1 ? 's' : ''}`;
+
+      if (scrollToProducts) {
+        const prodSection = document.getElementById('products');
+        if (prodSection && prodSection.scrollIntoView) {
+          prodSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function searchCatalog() {
+      applyLiveSearchFilter(true);
     }
 
     let searchTimer = null;
     function handleSearchInputLive(val) {
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
-        if (val.trim().length > 1) searchCatalog();
-      }, 400);
+        applyLiveSearchFilter(false);
+      }, 150);
     }
 
     function toggleInStockFilter() {
